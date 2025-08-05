@@ -19,7 +19,7 @@ config_list = [
 ]
 
 # == Uncomment the following line to use OpenAI API ==
-llm_config = {"model": model, "temperature": 0.0, "api_key": api_key}
+llm_config = {"model": model, "temperature": 0.5, "api_key": api_key}
 
 # == Using the local Ollama model ==
 # llm_config = {"config_list": config_list, "temperature": 0.0}

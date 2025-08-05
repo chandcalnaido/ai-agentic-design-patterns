@@ -1,27 +1,36 @@
 import os
+import logging
 from autogen import ConversableAgent, AssistantAgent
 from typing import Annotated
 from dotenv import load_dotenv
+
+# Set up logging to see model requests
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
 config_list = [
     {
-        "model": "llama3.2:3b",
+        "model": "gemma3n:e4b",
         "base_url": "http://localhost:11434/v1",
         "api_key": "ollama",
     },
 ]
 
-model = "gpt-4o-mini"
+#model = "gpt-4o-mini"
 
-api_key = os.environ["OPENAI_API_KEY"]
+#api_key = os.environ["OPENAI_API_KEY"]
 
 # == Uncomment the following line to use OpenAI API ==
-# llm_config = {"model": model, "temperature": 0.0, "api_key": api_key}
+#llm_config = {"model": model, "temperature": 0.0, "api_key": api_key}
 
 # == Using the local Ollama model ==
 llm_config = {"config_list": config_list, "temperature": 0.0}
+
+# Log the model configuration
+logger.info(f"Using model configuration: {config_list}")
+logger.info(f"Model being used: {config_list[0]['model']}")
 
 
 task = """
